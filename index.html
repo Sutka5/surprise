@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для тебя ♡</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+*{box-sizing:border-box}
+:root{
+--pink:#d45080;
+--dark:#69394e;
+--light:#fff6f9;
+}
+body{
+margin:0;
+font-family:Montserrat,Arial,sans-serif;
+background:linear-gradient(135deg,#fff5f8,#fce1ed,#f4e6ff,#fff2e8);
+background-size:300% 300%;
+animation:bg 14s ease infinite;
+color:var(--dark);
+min-height:100vh;
+overflow-x:hidden;
+}
+@keyframes bg{
+0%,100%{background-position:0% 50%}
+50%{background-position:100% 50%}
+}
+.screen{
+display:none;
+min-height:100vh;
+min-height:100dvh;
+padding:28px 20px;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+text-align:center;
+position:relative;
+z-index:2;
+}
+.screen.active{display:flex}
+.card{
+width:100%;
+max-width:480px;
+background:rgba(255,255,255,.77);
+border:1px solid rgba(255,255,255,.95);
+border-radius:32px;
+padding:35px 25px;
+box-shadow:0 20px 70px #b7527f22;
+backdrop-filter:blur(15px);
+animation:appear .9s ease;
+}
+@keyframes appear{
+from{opacity:0;transform:translateY(30px) scale(.96)}
+to{opacity:1;transform:translateY(0) scale(1)}
+}
+h1,h2{
+font-family:Caveat,cursive;
+margin:10px 0 18px;
+color:#be476f;
+font-weight:700;
+}
+h1{font-size:clamp(40px,10vw,58px);line-height:1.05}
+h2{font-size:38px}
+p{
+font-size:14px;
+line-height:1.9;
+margin:12px 0;
+}
+.small{
+font-size:11px;
+letter-spacing:3px;
+text-transform:uppercase;
+color:#ac7087;
+font-weight:600;
+}
+button,.download{
+display:inline-block;
+border:0;
+border-radius:50px;
+background:linear-gradient(120deg,#ee80a6,#d74c81);
+color:white;
+padding:17px 26px;
+font-family:inherit;
+font-weight:600;
+font-size:14px;
+cursor:pointer;
+box-shadow:0 8px 24px #d74c813b;
+transition:.3s;
+text-decoration:none;
+margin-top:18px;
+}
+button:hover,.download:hover{
+transform:translateY(-3px);
+box-shadow:0 12px 30px #d74c8155;
+}
+button:active{transform:scale(.95)}
+.icon{
+font-size:70px;
+animation:beat 2.5s infinite;
+}
+@keyframes beat{
+0%,100%{transform:scale(1)}
+50%{transform:scale(1.1)}
+}
+#hearts{
+position:fixed;
+inset:0;
+overflow:hidden;
+pointer-events:none;
+z-index:0;
+}
+.floating{
+position:absolute;
+bottom:-60px;
+animation:floatUp linear forwards;
+opacity:.6;
+}
+@keyframes floatUp{
+0%{transform:translateY(0) rotate(0deg);opacity:0}
+15%{opacity:.65}
+85%{opacity:.55}
+100%{transform:translateY(-120vh) rotate(65deg);opacity:0}
+}
+.envelope{
+width:245px;
+height:165px;
+background:#eda0bc;
+border-radius:10px;
+position:relative;
+margin:70px auto 45px;
+box-shadow:0 20px 35px #b849762f;
+animation:sway 3s ease-in-out infinite;
+cursor:pointer;
+padding:0;
+display:block;
+}
+@keyframes sway{
+0%,100%{transform:translateY(0) rotate(-2deg)}
+50%{transform:translateY(-12px) rotate(2deg)}
+}
+.envelope .paper{
+position:absolute;
+background:#fffaf5;
+width:89%;
+height:145px;
+top:8px;
+left:5.5%;
+border-radius:8px;
+color:#be476f;
+font-family:Caveat,cursive;
+font-size:31px;
+padding-top:20px;
+transition:transform .8s ease .45s;
+z-index:1;
+}
+.envelope .front{
+position:absolute;
+inset:0;
+background:#f8b6cd;
+clip-path:polygon(0 0,50% 60%,100% 0,100% 100%,0 100%);
+border-radius:10px;
+z-index:3;
+}
+.envelope .flap{
+position:absolute;
+inset:0;
+background:#f4a3c0;
+clip-path:polygon(0 0,100% 0,50% 61%);
+transform-origin:top;
+transition:transform .6s ease;
+z-index:4;
+}
+.seal{
+position:absolute;
+font-size:44px;
+left:50%;
+top:55%;
+transform:translate(-50%,-50%);
+z-index:5;
+transition:.4s;
+filter:drop-shadow(0 4px 6px #a72b5350);
+}
+.envelope.open{animation:none}
+.envelope.open .flap{
+transform:rotateX(180deg);
+z-index:0;
+}
+.envelope.open .paper{transform:translateY(-95px)}
+.envelope.open .seal{opacity:0}
+.message{
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+font-size:15px;
+line-height:1.95;
+text-align:left;
+padding:5px 7px;
+}
+.signature{
+font-family:Caveat,cursive;
+font-size:32px;
+color:#bf4977;
+margin:24px 0 8px;
+overflow-wrap:anywhere;
+}
+.divider{
+color:#e295b0;
+letter-spacing:10px;
+margin:20px auto;
+}
+.wishes{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin:25px 0;
+}
+.wish{
+background:#fff8fb;
+border-radius:19px;
+padding:18px 7px;
+font-size:12px;
+line-height:1.6;
+border:1px solid #f8dce7;
+}
+.wish span{
+display:block;
+font-size:30px;
+margin-bottom:6px;
+}
+#confetti{
+position:fixed;
+inset:0;
+z-index:10;
+pointer-events:none;
+}
+label{
+display:block;
+text-align:left;
+font-size:13px;
+font-weight:600;
+margin:17px 0 8px;
+}
+input,textarea{
+display:block;
+width:100%;
+border:1px solid #edc5d5;
+background:#fffafd;
+border-radius:15px;
+padding:14px;
+font:14px Montserrat,Arial,sans-serif;
+color:var(--dark);
+outline:none;
+}
+textarea{
+min-height:180px;
+resize:vertical;
+line-height:1.6;
+}
+input:focus,textarea:focus{border-color:#d45080}
+#qr{
+display:flex;
+justify-content:center;
+background:white;
+border-radius:20px;
+padding:20px;
+width:fit-content;
+max-width:100%;
+margin:25px auto 12px;
+}
+#qr img,#qr canvas{
+max-width:100%;
+height:auto!important;
+}
+#result{display:none}
+.secondary{
+background:white;
+color:#c54d78;
+border:1px solid #e9aec4;
+box-shadow:none;
+}
+.note{
+font-size:12px;
+color:#90657a;
+line-height:1.7;
+}
+.error{
+color:#b52b50;
+font-size:13px;
+}
+#friendTitle{overflow-wrap:anywhere}
+#final{
+display:none;
+animation:appear 1s ease;
+margin-top:15px;
+}
+#final.visible{display:block}
+.progress{
+height:3px;
+background:#f3d5e2;
+border-radius:8px;
+overflow:hidden;
+width:150px;
+margin:20px auto;
+}
+.progress div{
+height:100%;
+background:#dd6995;
+animation:loading 1.7s ease forwards;
+}
+@keyframes loading{
+from{width:0}
+to{width:100%}
+}
+@media(max-width:380px){
+.card{padding:28px 18px}
+.envelope{width:215px;height:145px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{
+animation-duration:.01ms!important;
+transition-duration:.01ms!important;
+}
+}
+</style>
+</head>
+<body>
+
+<div id="hearts"></div>
+<canvas id="confetti"></canvas>
+
+<section class="screen" id="locked">
+<div class="card">
+<div class="icon">🔐</div>
+<div class="small">Секретная страничка</div>
+<h1>Здесь спрятан сюрприз</h1>
+<p>Эта страничка создана для одного особенного человека.</p>
+<div class="divider">♡ ♡ ♡</div>
+<p>Отсканируй свой QR-код камерой телефона, чтобы открыть подарок.</p>
+<p class="note">Некоторые сюрпризы должны оставаться секретом 💌</p>
+</div>
+</section>
+
+<section class="screen" id="loading">
+<div class="card">
+<div class="icon">💗</div>
+<h1>Секундочку...</h1>
+<p>Собираю самые тёплые пожелания для тебя</p>
+<div class="progress"><div></div></div>
+</div>
+</section>
+
+<section class="screen" id="welcome">
+<div class="card">
+<div class="small">У тебя новое письмо</div>
+<h1 id="friendTitle">Для тебя</h1>
+<p>Кое-кто приготовил тебе маленький сюрприз...</p>
+<button class="envelope" id="envelope" aria-label="Открыть конверт">
+<span class="paper">Для тебя ♡</span>
+<span class="flap"></span>
+<span class="front"></span>
+<span class="seal">❤️</span>
+</button>
+<p>Нажми на конверт 💌</p>
+<button id="openBtn">Открыть письмо ♡</button>
+</div>
+</section>
+
+<section class="screen" id="letter">
+<div class="card">
+<div class="icon">🎂</div>
+<div class="small">Сегодня твой день</div>
+<h1 id="occasionTitle">С днём рождения!</h1>
+<div class="divider">✧ ♡ ✧</div>
+<div class="message" id="message"></div>
+<div class="signature" id="signature"></div>
+<div class="divider">♡ ♡ ♡</div>
+
+<div class="wishes">
+<div class="wish"><span>🌷</span>Бесконечного счастья</div>
+<div class="wish"><span>✨</span>Исполнения желаний</div>
+<div class="wish"><span>🧸</span>Тепла и заботы</div>
+<div class="wish"><span>💖</span>Искренней любви</div>
+</div>
+
+<button id="surpriseBtn">А ещё у меня есть сюрприз 🎁</button>
+
+<div id="final">
+<div class="divider">✧ ✧ ✧</div>
+<div class="icon">🫂</div>
+<h2>Загадай желание!</h2>
+<p>Закрой глаза, подумай о самом заветном и нажми на сердечко.</p>
+<button id="wishBtn" style="font-size:32px;padding:14px 35px">💗</button>
+<div id="wishResult" hidden>
+<h2>Пусть всё сбудется!</h2>
+<p>Ты заслуживаешь всего самого прекрасного в этом мире. Никогда не забывай, какая ты замечательная.</p>
+<p>Спасибо, что ты есть в моей жизни! ♡</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="screen" id="setup">
+<div class="card">
+<div class="icon">💌</div>
+<h1>Создай поздравление</h1>
+<p>Заполни данные и получи персональный QR-код для подруги.</p>
+
+<label for="friend">Как зовут подругу?</label>
+<input id="friend" maxlength="40" placeholder="Например, Настя">
+
+<label for="occasion">Заголовок поздравления</label>
+<input id="occasion" maxlength="80" value="С днём рождения!">
+
+<label for="sender">От кого поздравление?</label>
+<input id="sender" maxlength="60" placeholder="Твоё имя">
+
+<label for="text">Текст поздравления</label>
+<textarea id="text" maxlength="700">Моя дорогая!
+
+Хочу пожелать тебе самого настоящего счастья, искренних улыбок и невероятных моментов, которые навсегда останутся в твоём сердце.
+
+Пусть каждый новый день приносит что-то прекрасное, рядом будут только настоящие люди, а все твои мечты обязательно сбываются.
+
+Оставайся такой же красивой, доброй, невероятной и неповторимой!
+
+Я очень ценю нашу дружбу и все моменты, которые мы провели вместе.
+
+Спасибо, что ты есть! ❤️</textarea>
+
+<label for="address">Адрес опубликованного сайта</label>
+<input id="address" type="url" placeholder="https://example.com/">
+
+<p class="note">Для работы QR-кода на другом телефоне сайт должен быть размещён в интернете. Укажи адрес этой страницы без параметров.</p>
+
+<button id="generate">Создать QR-код ✨</button>
+<p id="error" class="error" role="alert"></p>
+
+<div id="result">
+<h2>Твой QR-код</h2>
+<div id="qr"></div>
+<p>Сохрани QR-код и отправь подруге или распечатай его на открытке.</p>
+<a class="download" id="download" download="surprise.png">Скачать QR-код</a>
+<button class="secondary" id="preview">Посмотреть поздравление</button>
+<button class="secondary" id="copy">Скопировать ссылку</button>
+<p class="note">Поздравление закодировано в ссылке. Любой, у кого есть эта ссылка или QR-код, сможет его открыть. Это сюрприз, а не защищённая авторизация.</p>
+</div>
+</div>
+</section>
+
+<script>
+const $=id=>document.getElementById(id);
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function show(id){
+document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+$(id).classList.add('active');
+window.scrollTo(0,0);
+}
+
+function heart(){
+const el=document.createElement('div');
+el.className='floating';
+const icons=['♡','♥','✧','🌸','💕','✨','🤍'];
+el.textContent=icons[Math.floor(Math.random()*icons.length)];
+el.style.left=Math.random()*100+'%';
+el.style.fontSize=(12+Math.random()*22)+'px';
+el.style.color=['#e590ae','#dd9ab7','#c496d8'][Math.floor(Math.random()*3)];
+el.style.animationDuration=(7+Math.random()*8)+'s';
+$('hearts').appendChild(el);
+setTimeout(()=>el.remove(),16000);
+}
+if(!reduced){
+setInterval(heart,500);
+for(let i=0;i<10;i++)setTimeout(heart,i*180);
+}
+
+const canvas=$('confetti');
+const ctx=canvas.getContext('2d');
+let particles=[];
+let running=false;
+
+function resize(){
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+}
+resize();
+window.addEventListener('resize',resize);
+
+function celebrate(){
+if(reduced)return;
+const colors=['#f46b9c','#f8b3cb','#dbabff','#ffcf58','#ffffff','#ff8d85'];
+for(let i=0;i<180;i++){
+particles.push({
+x:Math.random()*canvas.width,
+y:-30-Math.random()*canvas.height*.6,
+vx:(Math.random()-.5)*5,
+vy:2+Math.random()*5,
+size:4+Math.random()*8,
+angle:Math.random()*6,
+spin:(Math.random()-.5)*.2,
+color:colors[Math.floor(Math.random()*colors.length)]
+});
+}
+if(!running){running=true;animate();}
+}
+
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+particles.forEach(p=>{
+p.y+=p.vy;
+p.x+=p.vx+Math.sin(p.y/35)*.6;
+p.angle+=p.spin;
+ctx.save();
+ctx.translate(p.x,p.y);
+ctx.rotate(p.angle);
+ctx.fillStyle=p.color;
+ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*.6);
+ctx.restore();
+});
+particles=particles.filter(p=>p.y<canvas.height+30);
+if(particles.length)requestAnimationFrame(animate);
+else{
+running=false;
+ctx.clearRect(0,0,canvas.width,canvas.height);
+}
+}
+
+function encodeData(data){
+const bytes=new TextEncoder().encode(JSON.stringify(data));
+let binary='';
+for(const byte of bytes)binary+=String.fromCharCode(byte);
+return btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+
+function decodeData(str){
+let base=str.replace(/-/g,'+').replace(/_/g,'/');
+base+='='.repeat((4-base.length%4)%4);
+const binary=atob(base);
+const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+return JSON.parse(new TextDecoder().decode(bytes));
+}
+
+let opening=false;
+let giftLink='';
+
+function startGift(data){
+$('friendTitle').textContent=data.n+'!';
+$('occasionTitle').textContent=data.o;
+$('message').textContent=data.m;
+$('signature').textContent='С теплом, '+data.s+' ♡';
+show('loading');
+setTimeout(()=>show('welcome'),reduced?100:1900);
+}
+
+function openLetter(){
+if(opening)return;
+opening=true;
+$('envelope').classList.add('open');
+$('openBtn').disabled=true;
+setTimeout(()=>{
+show('letter');
+celebrate();
+},reduced?50:1550);
+}
+$('openBtn').onclick=openLetter;
+$('envelope').onclick=openLetter;
+
+$('surpriseBtn').onclick=()=>{
+$('final').classList.add('visible');
+$('surpriseBtn').style.display='none';
+celebrate();
+$('final').scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
+};
+
+$('wishBtn').onclick=()=>{
+$('wishResult').hidden=false;
+$('wishBtn').style.display='none';
+celebrate();
+setTimeout(celebrate,900);
+$('wishResult').scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
+};
+
+$('generate').onclick=()=>{
+$('error').textContent='';
+$('result').style.display='none';
+const data={
+n:$('friend').value.trim(),
+s:$('sender').value.trim(),
+o:$('occasion').value.trim(),
+m:$('text').value.trim()
+};
+if(!data.n||!data.s||!data.m||!data.o){
+$('error').textContent='Заполни все поля поздравления.';
+return;
+}
+let url;
+try{
+url=new URL($('address').value.trim());
+if(\!['http:','https:'].includes(url.protocol))throw new Error();
+url.search='';
+url.hash='';
+}catch{
+$('error').textContent='Укажи корректный адрес опубликованного сайта.';
+return;
+}
+if(typeof QRCode==='undefined'){
+$('error').textContent='Не удалось загрузить генератор QR-кодов. Проверь соединение с интернетом.';
+return;
+}
+giftLink=url.href+'#gift='+encodeData(data);
+if(new TextEncoder().encode(giftLink).length>2250){
+$('error').textContent='Поздравление слишком длинное для QR-кода. Немного сократи текст.';
+return;
+}
+$('qr').innerHTML='';
+try{
+new QRCode($('qr'),{
+text:giftLink,
+width:800,
+height:800,
+colorDark:'#472237',
+colorLight:'#ffffff',
+correctLevel:QRCode.CorrectLevel.L
+});
+}catch{
+$('error').textContent='Не удалось создать QR-код. Сократи поздравление.';
+return;
+}
+$('result').style.display='block';
+
+const qrCanvas=$('qr').querySelector('canvas');
+if(qrCanvas){
+const output=document.createElement('canvas');
+output.width=900;
+output.height=900;
+const c=output.getContext('2d');
+c.fillStyle='#fff';
+c.fillRect(0,0,900,900);
+c.drawImage(qrCanvas,50,50);
+$('download').href=output.toDataURL('image/png');
+$('download').style.display='inline-block';
+}else{
+$('download').style.display='none';
+}
+$('result').scrollIntoView({behavior:'smooth',block:'start'});
+};
+
+$('preview').onclick=()=>{
+window.open(giftLink,'_blank','noopener,noreferrer');
+};
+
+$('copy').onclick=async()=>{
+try{
+await navigator.clipboard.writeText(giftLink);
+$('copy').textContent='Ссылка скопирована ✓';
+setTimeout(()=>$('copy').textContent='Скопировать ссылку',2500);
+}catch{
+window.prompt('Скопируй ссылку:',giftLink);
+}
+};
+
+function init(){
+if(location.hash.startsWith('#gift=')){
+try{
+const data=decodeData(location.hash.slice(6));
+if(!data||\!['n','s','o','m'].every(k=>typeof data[k]==='string'&&data[k].length>0)){
+throw new Error();
+}
+startGift(data);
+}catch{
+show('locked');
+}
+}else if(new URLSearchParams(location.search).has('setup')||location.protocol==='file:'){
+show('setup');
+if(location.protocol!=='file:'){
+$('address').value=location.origin+location.pathname;
+}
+}else{
+show('locked');
+}
+}
+window.addEventListener('hashchange',()=>location.reload());
+init();
+</script>
+</body>
+</html>
