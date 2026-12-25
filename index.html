@@ -597,7 +597,7 @@ return;
 let url;
 try{
 url=new URL($('address').value.trim());
-if(\!['http:','https:'].includes(url.protocol))throw new Error();
+if(!['http:','https:'].includes(url.protocol))throw new Error();
 url.search='';
 url.hash='';
 }catch{
@@ -664,7 +664,7 @@ function init(){
 if(location.hash.startsWith('#gift=')){
 try{
 const data=decodeData(location.hash.slice(6));
-if(!data||\!['n','s','o','m'].every(k=>typeof data[k]==='string'&&data[k].length>0)){
+if(!data||!['n','s','o','m'].every(k=>typeof data[k]==='string'&&data[k].length>0)){
 throw new Error();
 }
 startGift(data);
